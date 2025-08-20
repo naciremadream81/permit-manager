@@ -1,0 +1,17 @@
+{
+  "name": "permit-manager",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build": "npm -w apps/api run build && npm -w apps/web run build",
+    "dev": "concurrently -c auto -n api,web \"npm -w apps/api run dev\" \"npm -w apps/web run dev\"",
+    "lint": "npm -w apps/api run lint && npm -w apps/web run lint",
+    "format": "npm -w apps/api run format && npm -w apps/web run format",
+    "seed": "npm -w apps/api run seed",
+    "db:seed": "npm -w apps/api run seed",
+    "db:reset": "npm -w apps/api run prisma:gen && npm -w apps/api run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

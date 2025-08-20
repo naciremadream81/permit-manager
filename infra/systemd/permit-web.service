@@ -1,0 +1,14 @@
+[Unit]
+Description=Permit Manager Web
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/permit-manager/apps/web
+Environment=VITE_API_BASE_URL=/api
+ExecStart=/usr/bin/node node_modules/vite/bin/vite.js preview --host 0.0.0.0 --port 5173
+Restart=always
+User=permit
+Group=permit
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+# general
+node_modules
+dist
+.env
+.env.*
+.DS_Store
+# prisma
+/apps/api/prisma/*.db
+# web
+apps/web/.vite
+apps/web/coverage
+# docker
+infra/dbdata
+caddydata
+caddyconfig
+# data
+/srv/permit-data

@@ -1,0 +1,199 @@
+generator client {
+  provider = "prisma-client-js"
+  seed     = "ts-node prisma/seed.ts"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum PackageStatus {
+  DRAFT
+  IN_REVIEW
+  SUBMITTED
+  APPROVED
+  REJECTED
+  CLOSED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  displayName  String
+  role         Role     @default(USER)
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  auditLogs    AuditLog[]
+}
+
+model Customer {
+  id         String   @id @default(cuid())
+  name       String
+  contact    String?
+  email      String?
+  phone      String?
+  address1   String?
+  city       String?
+  state      String?   @default("FL")
+  postalCode String?
+  packages   PermitPackage[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Contractor {
+  id           String   @id @default(cuid())
+  companyName  String
+  licenseNo    String?
+  insuranceDoc String?
+  email        String?
+  phone        String?
+  packages     PermitPackage[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model County {
+  id        Int      @id
+  name      String   @unique
+  checklists ChecklistTemplate[]
+  sites     SiteAddress[]
+  templates PDFTemplate[]
+}
+
+model PermitType {
+  id    Int    @id
+  code  String @unique
+  label String
+  templates PDFTemplate[]
+  packages   PermitPackage[]
+  checklists ChecklistTemplate[]
+}
+
+model SiteAddress {
+  id         String  @id @default(cuid())
+  address1   String
+  city       String
+  countyId   Int
+  county     County  @relation(fields: [countyId], references: [id])
+  lat        Float?
+  lng        Float?
+  packages   PermitPackage[]
+}
+
+model PermitPackage {
+  id            String   @id @default(cuid())
+  number        String?  @unique
+  customerId    String
+  contractorId  String?
+  siteId        String
+  permitTypeId  Int
+  status        PackageStatus @default(DRAFT)
+  priority      Int @default(0)
+  dueDate       DateTime?
+  notes         String?
+  createdById   String
+  updatedById   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  customer      Customer     @relation(fields: [customerId], references: [id])
+  contractor    Contractor?  @relation(fields: [contractorId], references: [id])
+  site          SiteAddress  @relation(fields: [siteId], references: [id])
+  permitType    PermitType   @relation(fields: [permitTypeId], references: [id])
+
+  checklistItems PackageChecklistItem[]
+  documents      Document[]
+  filledPdfs     FilledPdf[]
+  auditLogs      AuditLog[]
+}
+
+model ChecklistTemplate {
+  id           String  @id @default(cuid())
+  countyId     Int
+  permitTypeId Int
+  title        String
+  order        Int      @default(0)
+  items        ChecklistItem[]
+  county       County   @relation(fields: [countyId], references: [id])
+  permitType   PermitType @relation(fields: [permitTypeId], references: [id])
+
+  @@unique([countyId, permitTypeId, title])
+}
+
+model ChecklistItem {
+  id         String @id @default(cuid())
+  templateId String
+  label      String
+  required   Boolean @default(true)
+  order      Int     @default(0)
+  template   ChecklistTemplate @relation(fields: [templateId], references: [id])
+}
+
+model PackageChecklistItem {
+  id           String @id @default(cuid())
+  packageId    String
+  label        String
+  required     Boolean @default(true)
+  completed    Boolean @default(false)
+  completedBy  String?
+  completedAt  DateTime?
+  order        Int     @default(0)
+  package      PermitPackage @relation(fields: [packageId], references: [id])
+}
+
+model PDFTemplate {
+  id           String @id @default(cuid())
+  countyId     Int
+  permitTypeId Int
+  name         String
+  version      String?
+  filePath     String
+  fieldMap     Json
+  county       County     @relation(fields: [countyId], references: [id])
+  permitType   PermitType @relation(fields: [permitTypeId], references: [id])
+  filledPdfs   FilledPdf[]
+
+  @@unique([countyId, permitTypeId, name])
+}
+
+model FilledPdf {
+  id          String @id @default(cuid())
+  packageId   String
+  templateId  String
+  filePath    String
+  signed      Boolean @default(false)
+  createdAt   DateTime @default(now())
+  package     PermitPackage @relation(fields: [packageId], references: [id])
+  template    PDFTemplate   @relation(fields: [templateId], references: [id])
+}
+
+model Document {
+  id         String @id @default(cuid())
+  packageId  String
+  name       String
+  type       String
+  filePath   String
+  sizeBytes  Int
+  uploadedBy String
+  uploadedAt DateTime @default(now())
+  package    PermitPackage @relation(fields: [packageId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  packageId String?
+  action    String
+  details   Json?
+  at        DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  package   PermitPackage? @relation(fields: [packageId], references: [id])
+}

@@ -1,0 +1,13 @@
+:80 {
+  encode gzip
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "no-referrer"
+    Permissions-Policy "geolocation=(), microphone=()"
+  }
+  @api path /api* /socket.io*
+  reverse_proxy @api api:8080
+  reverse_proxy web:5173
+}

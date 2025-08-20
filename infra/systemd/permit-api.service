@@ -1,0 +1,15 @@
+[Unit]
+Description=Permit Manager API
+After=network.target postgresql.service
+
+[Service]
+WorkingDirectory=/opt/permit-manager/apps/api
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/permit-manager/.env
+ExecStart=/usr/bin/node dist/main.js
+Restart=always
+User=permit
+Group=permit
+
+[Install]
+WantedBy=multi-user.target
