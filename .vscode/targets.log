@@ -1,0 +1,480 @@
+make all --print-data-base --no-builtin-variables --no-builtin-rules --question
+make: *** No rule to make target 'all'.  Stop.
+
+# GNU Make 4.4.1
+# Built for x86_64-pc-linux-gnu
+# Copyright (C) 1988-2023 Free Software Foundation, Inc.
+# License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+# This is free software: you are free to change and redistribute it.
+# There is NO WARRANTY, to the extent permitted by law.
+
+# Make data base, printed on Wed Aug 20 19:32:35 2025
+
+# Variables
+
+# environment
+GDK_BACKEND = x11
+# environment
+MEMORY_PRESSURE_WRITE = c29tZSAyMDAwMDAgMjAwMDAwMAA=
+# environment
+LC_ALL = C
+# environment
+GNOME_SHELL_SESSION_MODE = ubuntu
+# environment
+GJS_DEBUG_OUTPUT = stderr
+# environment
+SBX_CHROME_API_RQ = 1
+# environment
+VSCODE_CRASH_REPORTER_PROCESS_TYPE = extensionHost
+# environment
+VSCODE_CWD = /home/archie
+# environment
+LESS_TERMCAP_me = [0m
+# environment
+NVM_DIR = /home/archie/.nvm
+# default
+MAKE_COMMAND := make
+# environment
+QT_ACCESSIBILITY = 1
+# automatic
+@D = $(patsubst %/,%,$(dir $@))
+# environment
+VSCODE_HANDLES_UNCAUGHT_ERRORS = true
+# default
+.VARIABLES := 
+# environment
+PWD = /home/archie/codebase/permit-manager
+# automatic
+%D = $(patsubst %/,%,$(dir $%))
+# environment
+XDG_DATA_DIRS = /usr/local/share/:/usr/share/:/var/lib/snapd/desktop
+# environment
+OLDPWD = /home/archie
+# automatic
+^D = $(patsubst %/,%,$(dir $^))
+# automatic
+%F = $(notdir $%)
+# environment
+NVM_INC = /home/archie/.nvm/versions/node/v24.6.0/include/node
+# environment
+VSCODE_CODE_CACHE_PATH = /home/archie/.config/Cursor/CachedData/af58d92614edb1f72bdd756615d131bf8dfa5290
+# environment
+LANG = C
+# environment
+XAUTHORITY = /run/user/1000/.mutter-Xwaylandauth.EEZGB3
+# default
+.LOADED := 
+# environment
+LESS_TERMCAP_md = [1;36m
+# default
+.INCLUDE_DIRS := /usr/local/include /usr/include
+# environment
+MEMORY_PRESSURE_WATCH = /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@wayland.service/memory.pressure
+# makefile
+MAKEFLAGS = pqrR
+# environment
+LESS_TERMCAP_so = [01;33m
+# makefile
+CURDIR := /home/archie/codebase/permit-manager
+# environment
+APPLICATION_INSIGHTS_NO_DIAGNOSTIC_CHANNEL = true
+# environment
+VSCODE_L10N_BUNDLE_LOCATION = 
+# automatic
+*D = $(patsubst %/,%,$(dir $*))
+# environment
+BUN_INSTALL = /home/archie/.bun
+# environment
+LESS_TERMCAP_ue = [0m
+# environment
+MFLAGS = -pqrR
+# environment
+SSH_AUTH_SOCK = /run/user/1000/keyring/ssh
+# default
+.SHELLFLAGS := -c
+# environment
+NVM_BIN = /home/archie/.nvm/versions/node/v24.6.0/bin
+# environment
+WAYLAND_DISPLAY = wayland-0
+# automatic
++D = $(patsubst %/,%,$(dir $+))
+# environment
+XDG_SESSION_DESKTOP = ubuntu
+# makefile (from 'Makefile', line 1)
+MAKEFILE_LIST := Makefile
+# automatic
+@F = $(notdir $@)
+# environment
+VSCODE_PID = 122703
+# environment
+XDG_SESSION_TYPE = wayland
+# automatic
+?D = $(patsubst %/,%,$(dir $?))
+# environment
+SESSION_MANAGER = local/archie-HP-Laptop:@/tmp/.ICE-unix/3323,unix/archie-HP-Laptop:/tmp/.ICE-unix/3323
+# automatic
+*F = $(notdir $*)
+# environment
+CHROME_DESKTOP = cursor.desktop
+# environment
+DBUS_SESSION_BUS_ADDRESS = unix:path=/run/user/1000/bus
+# automatic
+<D = $(patsubst %/,%,$(dir $<))
+# environment
+VSCODE_NLS_CONFIG = {"userLocale":"en-us","osLocale":"en-us","resolvedLanguage":"en","defaultMessagesFile":"/usr/share/cursor/resources/app/out/nls.messages.json","locale":"en-us","availableLanguages":{}}
+# default
+MAKE_HOST := x86_64-pc-linux-gnu
+# environment
+GNOME_DESKTOP_SESSION_ID = this-is-deprecated
+# makefile
+SHELL = /bin/sh
+# environment
+LESS_TERMCAP_us = [1;32m
+# default
+MAKECMDGOALS := all
+# environment
+XMODIFIERS = @im=ibus
+# environment
+GJS_DEBUG_TOPICS = JS ERROR;JS LOG
+# environment
+SHLVL = 0
+# environment
+MAKELEVEL := 0
+# default
+MAKE = $(MAKE_COMMAND)
+# environment
+PATH = /home/archie/.bun/bin:/home/archie/.nvm/versions/node/v24.6.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/archie/.local/bin:/home/archie/.local/bin:/home/archie/.local/bin
+# environment
+LESS_TERMCAP_se = [0m
+# default
+MAKEFILES := 
+# automatic
+^F = $(notdir $^)
+# environment
+LESS_TERMCAP_mb = [1;31m
+# environment
+INVOCATION_ID = 3ccca20b667e480b8027f3843018efed
+# environment
+USERNAME = archie
+# environment
+GNOME_SETUP_DISPLAY = :1
+# automatic
+?F = $(notdir $?)
+# environment
+XDG_CURRENT_DESKTOP = Unity
+# environment
+CURSOR_TRACE_ID = 052add87fe2d4358be61e74f8c27cdd8
+# environment
+LS_COLORS = :ow=30;44:
+# automatic
++F = $(notdir $+)
+# environment
+DESKTOP_SESSION = ubuntu
+# environment
+ORIGINAL_XDG_CURRENT_DESKTOP = ubuntu:GNOME
+# 'override' directive
+GNUMAKEFLAGS := 
+# environment
+LOGNAME = archie
+# environment
+GIO_LAUNCHED_DESKTOP_FILE = /usr/share/applications/cursor.desktop
+# makefile
+.DEFAULT_GOAL := help
+# environment
+SYSTEMD_EXEC_PID = 3386
+# environment
+DISPLAY = :0
+# environment
+USER = archie
+# environment
+GTK_MODULES = gail:atk-bridge
+# default
+MAKE_VERSION := 4.4.1
+# environment
+MANAGERPID = 3095
+# environment
+GIO_LAUNCHED_DESKTOP_FILE_PID = 122703
+# environment
+_ = /usr/share/cursor/cursor
+# environment
+XDG_RUNTIME_DIR = /run/user/1000
+# environment
+VSCODE_PROCESS_TITLE = extension-host [1-1]
+# environment
+NVM_CD_FLAGS = -q
+# environment
+JOURNAL_STREAM = 9:25737
+# environment
+XDG_SESSION_CLASS = user
+# environment
+GSM_SKIP_SSH_AGENT_WORKAROUND = true
+# environment
+HOME = /home/archie
+# environment
+QT_IM_MODULE = ibus
+# environment
+ELECTRON_RUN_AS_NODE = 1
+# environment
+VSCODE_IPC_HOOK = /run/user/1000/vscode-5189ffaf-1.4.-main.sock
+# default
+.RECIPEPREFIX := 
+# automatic
+<F = $(notdir $<)
+# default
+SUFFIXES := 
+# default
+.FEATURES := target-specific order-only second-expansion else-if shortest-stem undefine oneshell nocomment grouped-target extra-prereqs notintermediate shell-export archives jobserver jobserver-fifo output-sync check-symlink load
+# environment
+XDG_MENU_PREFIX = gnome-
+# environment
+VSCODE_ESM_ENTRYPOINT = vs/workbench/api/node/extensionHostProcess
+# environment
+GDMSESSION = ubuntu
+# variable set hash-table stats:
+# Load=109/1024=11%, Rehash=0, Collisions=9/138=7%
+
+# Pattern-specific Variable Values
+
+# No pattern-specific variable values.
+
+# Directories
+
+# . (device 64512, inode 11421106): 27 files, no impossibilities.
+
+# 27 files, no impossibilities in 1 directories.
+
+# Implicit Rules
+
+# No implicit rules.
+
+# Files
+
+run-api:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 56):
+	@echo "Starting API service..."
+	docker-compose up -d api postgres
+	@echo "API: http://localhost:8080"
+	@echo "Database: localhost:5432"
+
+deploy:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 113):
+	@echo "Deploying to production..."
+	docker-compose -f docker-compose.prod.yml up -d
+
+# Not a target:
+Makefile:
+#  Implicit rule search has been done.
+#  File is secondary (prerequisite of .SECONDARY).
+#  Last modified 2025-08-20 15:56:44.135488577
+#  File has been updated.
+#  Successfully updated.
+
+logs:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+ 
+#  recipe to execute (from 'Makefile', line 80):
+	docker-compose logs -f
+
+clean:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 74):
+	@echo "Cleaning up Docker resources..."
+	docker-compose down -v --rmi all --remove-orphans
+	docker system prune -f
+
+stop:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 69):
+	@echo "Stopping all services..."
+	docker-compose down
+
+db-seed:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 108):
+	@echo "Seeding database..."
+	docker-compose exec permit-manager npm run db:seed
+
+build-web:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 39):
+	@echo "Building web image..."
+	docker-compose build web
+
+run-web:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 63):
+	@echo "Starting web service..."
+	docker-compose up -d web
+	@echo "Web: http://localhost:3000"
+
+# Not a target:
+.DEFAULT:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+dev:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 88):
+	@echo "Starting development environment..."
+	docker-compose -f docker-compose.dev.yml up -d
+
+# Not a target:
+all:
+#  Command line target.
+#  Implicit rule search has been done.
+#  File does not exist.
+#  File has not been updated.
+
+run:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 44):
+	@echo "Starting Permit Manager..."
+	docker-compose up -d
+	@echo "Application is starting..."
+	@echo "API: http://localhost:8080"
+	@echo "Web: http://localhost:3000"
+	@echo "Database: localhost:5432"
+	@echo ""
+	@echo "Use 'make logs' to view logs"
+	@echo "Use 'make stop' to stop services"
+
+help:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 5):
+	@echo "Permit Manager Docker Commands:"
+	@echo ""
+	@echo "Building:"
+	@echo "  build        - Build all Docker images"
+	@echo "  build-api    - Build only the API image"
+	@echo "  build-web    - Build only the web image"
+	@echo ""
+	@echo "Running:"
+	@echo "  run          - Run the full application (API + Web + DB)"
+	@echo "  run-api      - Run only the API service"
+	@echo "  run-web      - Run only the web service"
+	@echo ""
+	@echo "Management:"
+	@echo "  stop         - Stop all services"
+	@echo "  clean        - Remove all containers, images, and volumes"
+	@echo "  logs         - Show logs for all services"
+	@echo "  shell        - Open shell in the main container"
+	@echo ""
+	@echo "Development:"
+	@echo "  dev          - Run in development mode"
+	@echo "  test         - Run tests"
+
+build:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 29):
+	@echo "Building all Docker images..."
+	docker-compose build
+
+backup:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 118):
+	@echo "Creating backup..."
+	docker-compose exec postgres pg_dump -U postgres permit_db > backup_$(date +%Y%m%d_%H%M%S).sql
+
+test:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 93):
+	@echo "Running tests..."
+	docker-compose exec permit-manager npm test
+
+health:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 98):
+	@echo "Checking service health..."
+	@curl -f http://localhost:8080/health && echo "API: OK" || echo "API: FAILED"
+	@curl -f http://localhost:3000/ && echo "Web: OK" || echo "Web: FAILED"
+
+shell:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 84):
+	docker-compose exec permit-manager /bin/bash
+
+build-api:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 34):
+	@echo "Building API image..."
+	docker-compose build api
+
+.PHONY: help build build-api build-web run run-api run-web stop clean logs shell test
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+db-reset:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 104):
+	@echo "Resetting database..."
+	docker-compose exec permit-manager npm run db:reset
+
+# files hash-table stats:
+# Load=23/1024=2%, Rehash=0, Collisions=0/58=0%
+# VPATH Search Paths
+
+# No 'vpath' search paths.
+
+# No general ('VPATH' variable) search path.
+
+# strcache buffers: 1 (0) / strings = 51 / storage = 561 B / avg = 11 B
+# current buf: size = 8162 B / used = 561 B / count = 51 / avg = 11 B
+
+# strcache performance: lookups = 85 / hit rate = 40%
+# hash-table stats:
+# Load=51/8192=1%, Rehash=0, Collisions=0/85=0%
+# Finished Make data base on Wed Aug 20 19:32:36 2025
+
+ 

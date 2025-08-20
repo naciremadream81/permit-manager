@@ -1,7 +1,10 @@
 {
   "name": "permit-manager",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "build": "npm -w apps/api run build && npm -w apps/web run build",
     "dev": "concurrently -c auto -n api,web \"npm -w apps/api run dev\" \"npm -w apps/web run dev\"",
@@ -12,6 +15,7 @@
     "db:reset": "npm -w apps/api run prisma:gen && npm -w apps/api run seed"
   },
   "devDependencies": {
-    "concurrently": "^9.1.0"
+    "concurrently": "^9.1.0",
+    "csv-parse": "^5.6.0"
   }
 }

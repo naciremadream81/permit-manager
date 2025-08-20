@@ -1,5 +1,5 @@
-# Multi-stage build for the entire permit-manager project
-FROM node:20-bookworm-slim as deps
+# Multi-stage build for the permit-manager project
+FROM node:20-bookworm-slim AS deps
 
 # Install dependencies for native modules
 RUN apt-get update && apt-get install -y \
@@ -10,39 +10,24 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-# Copy package files
-COPY package.json package-lock.json ./
-COPY apps/api/package.json ./apps/api/
-COPY apps/web/package.json ./apps/web/
+# Copy package files for better layer caching
+COPY package*.json ./
+COPY apps/api/package*.json ./apps/api/
+COPY apps/web/package*.json ./apps/web/
 
-# Install dependencies
-RUN npm ci --include-workspace-root
+# Install dependencies with better error handling and network resilience
+RUN npm config set registry https://registry.npmjs.org/ && \
+    npm ci --include-workspace-root --prefer-offline --no-audit --no-fund || \
+    (npm cache clean --force && npm ci --include-workspace-root --prefer-offline --no-audit --no-fund)
+
+# Copy Prisma schema before generating client
+COPY apps/api/prisma ./apps/api/prisma
 
 # Generate Prisma client
 WORKDIR /app/apps/api
 RUN npx prisma generate
 
-FROM node:20-bookworm-slim as build
-
-WORKDIR /app
-
-# Copy dependencies from deps stage
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=deps /app/apps/api/node_modules ./apps/api/node_modules
-COPY --from=deps /app/apps/web/node_modules ./apps/web/node_modules
-
-# Copy source code
-COPY . .
-
-# Build the API
-WORKDIR /app/apps/api
-RUN npm run build
-
-# Build the web application
-WORKDIR /app/apps/web
-RUN npm run build
-
-FROM node:20-bookworm-slim as runtime
+FROM node:20-bookworm-slim AS runtime
 
 # Install runtime dependencies
 RUN apt-get update && apt-get install -y \
@@ -52,18 +37,18 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-# Copy built applications
-COPY --from=build /app/apps/api/dist ./api/dist
-COPY --from=build /app/apps/api/package.json ./api/package.json
-COPY --from=build /app/apps/web/dist ./web/dist
-
-# Copy Prisma schema and generated client
-COPY --from=build /app/apps/api/prisma ./api/prisma
+# Copy dependencies from deps stage
+COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/node_modules/.prisma ./node_modules/.prisma
 COPY --from=deps /app/node_modules/@prisma ./node_modules/@prisma
 
-# Copy production dependencies
-COPY --from=deps /app/node_modules ./node_modules
+# Copy pre-built applications (assuming they're built locally)
+COPY apps/api/dist ./api/dist
+COPY apps/api/package.json ./api/package.json
+COPY apps/web/dist ./web/dist
+
+# Copy Prisma schema
+COPY apps/api/prisma ./api/prisma
 
 # Create data directory
 RUN mkdir -p /data

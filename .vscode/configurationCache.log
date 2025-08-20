@@ -1,0 +1,1 @@
+{"buildTargets":["backup","build","build-api","build-web","clean","db-reset","db-seed","deploy","dev","health","help","logs","run","run-api","run-web","shell","stop","test"],"launchTargets":[],"customConfigurationProvider":{"workspaceBrowse":{"browsePath":[],"compilerArgs":[]},"fileIndex":[]}}

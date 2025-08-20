@@ -11,16 +11,24 @@ services:
       - "3000:3000"  # Web
     environment:
       - NODE_ENV=production
-      - DATABASE_URL=${DATABASE_URL}
-      - JWT_SECRET=${JWT_SECRET}
+      - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:postgres@postgres:5432/permit_db?schema=public}
+      - JWT_SECRET=${JWT_SECRET:-6d8a59d8dc04d081a2cdd2c21611d13c4f5da13441c452756e38a20e5c7ae26b}
       - FILE_ROOT=/data
       - PORT=8080
+      - SMTP_HOST=${SMTP_HOST:-smtp.gmail.com}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - SMTP_FROM=${SMTP_FROM:-}
     volumes:
       - permit-data:/data
       - ./.env:/app/.env:ro
     networks:
       - permit-network
     restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 30s
@@ -28,7 +36,7 @@ services:
       retries: 3
       start_period: 40s
 
-  # PostgreSQL database (optional - can use external)
+  # PostgreSQL database
   postgres:
     image: postgres:15-alpine
     environment:
@@ -38,7 +46,7 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "5433:5432"  # Changed from 5432 to 5433 to avoid conflicts
     networks:
       - permit-network
     restart: unless-stopped
@@ -47,6 +55,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 10s
 
 volumes:
   permit-data:

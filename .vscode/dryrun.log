@@ -1,0 +1,25 @@
+make --dry-run --always-make --keep-going --print-directory
+make: Entering directory '/home/archie/codebase/permit-manager'
+echo "Permit Manager Docker Commands:"
+echo ""
+echo "Building:"
+echo "  build        - Build all Docker images"
+echo "  build-api    - Build only the API image"
+echo "  build-web    - Build only the web image"
+echo ""
+echo "Running:"
+echo "  run          - Run the full application (API + Web + DB)"
+echo "  run-api      - Run only the API service"
+echo "  run-web      - Run only the web service"
+echo ""
+echo "Management:"
+echo "  stop         - Stop all services"
+echo "  clean        - Remove all containers, images, and volumes"
+echo "  logs         - Show logs for all services"
+echo "  shell        - Open shell in the main container"
+echo ""
+echo "Development:"
+echo "  dev          - Run in development mode"
+echo "  test         - Run tests"
+make: Leaving directory '/home/archie/codebase/permit-manager'
+ 
